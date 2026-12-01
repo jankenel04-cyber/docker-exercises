@@ -4,13 +4,15 @@ EXPOSE 5001
 
 WORKDIR /usr/src/app
 
-RUN apt-get update && apt-get install -y nodejs npm
+RUN apt-get update && apt-get install -y curl ca-certificates
+
+RUN curl -fsSL https://deb.nodesource.com/setup_16.x | bash - && apt-get install -y nodejs
 
 COPY . .
 
 RUN npm install
 
-RUN NODE_OPTIONS=--openssl-legacy-provider npm run build
+RUN npm run build
 
 RUN npm install -g serve
 
