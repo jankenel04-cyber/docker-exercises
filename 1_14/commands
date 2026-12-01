@@ -1,0 +1,4 @@
+docker build -f Dockerfile.frontend -t frontend ..
+docker build -f Dockerfile.backend -t backend ..
+docker run -d -p 8080:8080 backend
+docker run -d -p 5001:5001 frontend
